@@ -1,0 +1,13 @@
+{
+  "all": [
+    { "field": "seniority", "value": ["c_level", "vp", "director"] },
+    { "field": "country", "value": "US" }
+  ],
+  "any": [
+    { "field": "interest", "value": "Lead Scoring" },
+    { "field": "interest", "value": "Intent Data" }
+  ],
+  "not": [
+    { "field": "company", "value": "Quillstack" }
+  ]
+}

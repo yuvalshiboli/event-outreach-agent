@@ -1,0 +1,19 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+data/
+logs/
+*.log
+out/
+
+# build and tooling
+node_modules/
+dist/
+coverage/
+.DS_Store
+.claude/

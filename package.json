@@ -1,0 +1,29 @@
+{
+  "name": "event-outreach-agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "An MCP server that lets an AI assistant run personalized, human-approved outreach to event attendees",
+  "scripts": {
+    "mock-hub": "tsx mock-hub/run.ts",
+    "outreach": "tsx scripts/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server/main.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "better-sqlite3": "^13.0.3",
+    "dotenv": "^18.0.8",
+    "zod": "^4.6.7"
+  }
+}

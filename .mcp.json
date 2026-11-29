@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "event-outreach": {
+      "command": "node",
+      "args": ["dist/server/main.js"]
+    }
+  }
+}

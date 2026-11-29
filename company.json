@@ -1,0 +1,32 @@
+{
+  "company": "Signalcraft",
+  "event": {
+    "name": "GTM Forge 2026",
+    "location": "Boston"
+  },
+  "angle": "Signalcraft watches product usage and buying signals and turns them into a short, ranked list of accounts that are ready for a sales conversation, so reps spend their time on accounts that are actually in market instead of on research.",
+  "ask": "15 minutes at the event",
+  "icp": {
+    "coreTopics": ["Pipeline Forecasting", "Marketing Automation", "Lead Scoring", "Product-Led Growth", "ABM", "Data Enrichment", "Intent Data", "AI Agents"],
+    "painPoints": [
+      { "label": "manual pipeline research", "match": "manual pipeline research", "points": 15 },
+      { "label": "lead scoring at scale", "match": "scoring for thousands", "points": 15 },
+      { "label": "outbound at scale", "match": "outbound across new regions", "points": 15 },
+      { "label": "pipeline trust", "match": "trust the pipeline data", "points": 15 },
+      { "label": "lead routing automation", "match": "lead routing", "points": 11 },
+      { "label": "AI agents for sales", "match": "AI agents for the sales team", "points": 9 },
+      { "label": "CRM consolidation", "match": "CRM consolidation", "points": 6 },
+      { "label": "first ABM program", "match": "first ABM program", "points": 5 }
+    ],
+    "roleFamilies": [
+      { "family": "Revenue leadership", "keywords": ["CRO", "Chief Revenue", "VP of Sales"] },
+      { "family": "Marketing leadership", "keywords": ["CMO", "Chief Marketing", "VP of Marketing", "Demand Generation", "Growth"] },
+      { "family": "Product marketing", "keywords": ["Product Marketing", "Product Marketer"] },
+      { "family": "RevOps and systems", "keywords": ["RevOps", "Operations", "GTM Engineer", "Automation", "CRM", "Data Analyst"] },
+      { "family": "Sales and enablement", "keywords": ["Enablement", "SDR", "Account Executive", "Solutions Consultant"] },
+      { "family": "Marketing", "keywords": ["Marketing"] },
+      { "family": "Customer success", "keywords": ["Customer Success"] }
+    ],
+    "homeMarket": { "country": "USA", "points": 5 }
+  }
+}
