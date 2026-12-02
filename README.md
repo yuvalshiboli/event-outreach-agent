@@ -2,7 +2,7 @@
 
 **Get the full value out of every event, even with a small team: the right attendees, a personal message for each one, and meetings booked before the doors open.**
 
-<!-- DEMO: add the Loom link here, e.g. **Demo (2 min):** [watch it](https://www.loom.com/...) -->
+**Watch the 2-minute demo:** [Scaling event outreach with AI guardrails](https://www.loom.com/share/407204a462314c33b35811d1c19c0225)
 
 ## The problem
 
