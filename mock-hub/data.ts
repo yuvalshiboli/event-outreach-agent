@@ -74,7 +74,7 @@ export function makeAttendees(count = 231): MockAttendee[] {
 
   // Known people for the test allowlist.
   set("att_0", { firstName: "Thomas", lastName: "Kaur", title: "Senior Marketing Analyst", company: "Quillstack", country: "USA", city: "Austin" });
-  set("att_9", { firstName: "Maya", lastName: "Bauer", title: "CRO", company: "Harborly", country: "USA", city: "Boston" });
+  set("att_9", { firstName: "Nina", lastName: "Okafor", title: "CRO", company: "Harborly", country: "USA", city: "Boston" });
   // Trap: one person listed twice (different ids, same name and company).
   set("att_44", { firstName: "Leo", lastName: "Marsh", title: "Sales Operations Analyst", company: "Fernpath" });
   set("att_138", { firstName: "Leo", lastName: "Marsh", title: "Sales Operations Analyst", company: "Fernpath" });

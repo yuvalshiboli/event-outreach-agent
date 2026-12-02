@@ -13,7 +13,7 @@ export interface Person {
 
 export const PEOPLE: Person[] = [
   { id: "att_0", first: "Thomas", last: "Kaur", company: "Quillstack", title: "Senior Marketing Analyst" },
-  { id: "att_9", first: "Maya", last: "Bauer", company: "Harborly", title: "CRO" },
+  { id: "att_9", first: "Nina", last: "Okafor", company: "Harborly", title: "CRO" },
   { id: "att_1", first: "Amara", last: "Williams", company: "Tidewell Labs" },
   { id: "att_2", first: "Ben", last: "Thompson", company: "Brandloop" },
   { id: "att_3", first: "Elena", last: "Davis", company: "Cobaltix" },

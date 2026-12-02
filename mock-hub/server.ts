@@ -6,6 +6,7 @@ import { randomBytes } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { makeAttendees, SANDBOX_ATTENDEE_ID, type MockAttendee } from "./data.js";
+import { renderPage } from "./ui.js";
 
 export const MOCK_CREDENTIALS = {
   rep: { email: "rep@example.test", password: "mock-password-rep" },
@@ -140,6 +141,15 @@ export async function startMockHub(options: MockOptions = {}): Promise<MockHub> 
   };
   const visibleTo = (c: Channel, u: MockUser) => c.members.includes(u.id) || (u.attendeeId !== null && c.members.includes(u.attendeeId));
 
+  const addReply = (attendeeId: string, text: string) => {
+    let ch = channels.find((c) => c.members[0] === "usr_rep" && c.members[1] === attendeeId);
+    if (!ch) {
+      ch = { id: `cv_${randomBytes(5).toString("hex")}`, members: ["usr_rep", attendeeId] };
+      channels.push(ch);
+    }
+    messages.push({ id: `m_${randomBytes(5).toString("hex")}`, channelId: ch.id, fromUserId: attendeeId, text, createdAt: new Date().toISOString() });
+  };
+
   const handle = async (req: IncomingMessage, res: ServerResponse) => {
     const url = new URL(req.url ?? "/", "http://mock");
     const path = url.pathname;
@@ -147,6 +157,41 @@ export async function startMockHub(options: MockOptions = {}): Promise<MockHub> 
     requestLog.push({ method, path, at: Date.now() });
     faults.onRequest?.(method, path);
     const body = method === "POST" ? await readBody(req) : {};
+
+    // ---- Browser view (read-only, plus the demo reply control). Local use only. ----
+    if (path === "/" && method === "GET") {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      return res.end(renderPage());
+    }
+    if (path === "/ui/state" && method === "GET") {
+      const rep = users.find((x) => x.id === "usr_rep")!;
+      const conversations = channels
+        .filter((c) => c.members[0] === rep.id && byId(c.members[1]))
+        .map((c) => {
+          const a = byId(c.members[1])!;
+          const msgs = messages.filter((m) => m.channelId === c.id);
+          return {
+            id: c.id,
+            attendee: summary(a),
+            messages: msgs.map((m) => ({ text: m.text, createdAt: m.createdAt, fromMe: m.fromUserId === rep.id })),
+            lastAt: msgs.length ? msgs[msgs.length - 1].createdAt : "",
+          };
+        })
+        .filter((c) => c.messages.length > 0)
+        .sort((x, y) => y.lastAt.localeCompare(x.lastAt));
+      return json(res, 200, {
+        me: { firstName: rep.firstName, lastName: rep.lastName },
+        attendees: attendees.map((a) => ({ ...summary(a), city: a.city, country: a.country, interests: a.interests })),
+        conversations,
+      });
+    }
+    if (path === "/ui/reply" && method === "POST") {
+      const attendeeId = String(body.attendeeId ?? "");
+      const text = String(body.text ?? "").trim().slice(0, 1000);
+      if (!byId(attendeeId) || !text) return json(res, 400, { error: "attendeeId and text are required" });
+      addReply(attendeeId, text);
+      return json(res, 200, { ok: true });
+    }
 
     if (path === "/api/login" && method === "POST") {
       const u = users.find((x) => x.email === body.email && x.password === body.password);
@@ -234,14 +279,7 @@ export async function startMockHub(options: MockOptions = {}): Promise<MockHub> 
     sendAttempts,
     requestLog,
     faults,
-    reply: (attendeeId, text) => {
-      let ch = channels.find((c) => c.members[0] === "usr_rep" && c.members[1] === attendeeId);
-      if (!ch) {
-        ch = { id: `cv_${randomBytes(5).toString("hex")}`, members: ["usr_rep", attendeeId] };
-        channels.push(ch);
-      }
-      messages.push({ id: `m_${randomBytes(5).toString("hex")}`, channelId: ch.id, fromUserId: attendeeId, text, createdAt: new Date().toISOString() });
-    },
+    reply: addReply,
     expireSessions: () => sessions.clear(),
     hubConfig: (who = "rep") => ({
       baseUrl: origin,

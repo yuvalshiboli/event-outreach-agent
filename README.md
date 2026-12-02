@@ -72,6 +72,8 @@ npm run mock-hub            # starts the demo event app, leave it running
 
 The `.env` template already points at the demo app with its demo login, in test mode.
 
+**See the event side:** open [http://127.0.0.1:4010](http://127.0.0.1:4010) in your browser. You get the attendee directory and your inbox, and messages show up there a few seconds after the assistant sends them. Each conversation also has a clearly marked demo control to reply as that attendee, so you can try "Any replies?".
+
 **Connect Claude Desktop:** open **Settings > Developer > Edit Config**, add the block from [`examples/claude-desktop-config.json`](examples/claude-desktop-config.json) and change the path to this folder's `dist/server/main.js`. Fully quit and reopen Claude Desktop. In a new chat, click **+**, pick the `plan_conference_outreach` prompt and say what you want.
 
 Try, in order:
@@ -79,9 +81,9 @@ Try, in order:
 1. "Refresh the attendee list."
 2. "Find US directors and VPs interested in lead scoring or intent data. Read the search back to me first."
 3. "Show me att_13's profile." (watch what happens with that bio)
-4. "Draft messages for Thomas Kaur and Maya Bauer and prepare them, but don't send."
-5. "Send it." (only after reading the preview)
-6. "Any replies?"
+4. "Draft messages for Thomas Kaur and Nina Okafor and prepare them, but don't send."
+5. "Send it." (only after reading the preview), then watch the messages land in the browser
+6. Reply as Nina from the browser, then ask: "Any replies?"
 
 **Other assistants:** the server speaks standard MCP over stdio: `node dist/server/main.js`. Claude Code picks up the included [`.mcp.json`](.mcp.json).
 
@@ -108,7 +110,7 @@ Use only the access the app gives you as a user, and respect its terms and rate 
 ## For developers
 
 ```bash
-npm test            # 181 tests; end-to-end tests run the real code against the demo app, including its traps
+npm test            # 186 tests; end-to-end tests run the real code against the demo app, including its traps
 npm run typecheck
 npm run outreach -- status | refresh | find <filter.json> | profile <id> | replies
 ```
@@ -120,7 +122,7 @@ The command line has no "send" command on purpose: sending only goes through the
 - `src/outreach/` checks, batches, approvals and sending
 - `src/server/` the MCP server: 7 tools and the playbook prompt
 - `playbook/` the playbook the assistant follows (filled in from `company.json`)
-- `mock-hub/` the demo event app, which can misbehave on purpose (rate limits, expired logins, lost replies, a duplicate person, a prompt-injection bio)
+- `mock-hub/` the demo event app (API plus a browser view), which can misbehave on purpose (rate limits, expired logins, lost replies, a duplicate person, a prompt-injection bio)
 
 More on the design and its limits in [DESIGN.md](DESIGN.md).
 

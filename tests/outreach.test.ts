@@ -227,8 +227,8 @@ describe("approve_and_send: failures", () => {
     expect(hub.sent).toHaveLength(0);
   });
   it("stops after three failures", async () => {
-    const { db, cfg, hub } = ready({}, [["att_0", "Thomas"], ["att_1", "Amara"], ["att_2", "Ben"], ["att_3", "Elena"], ["att_9", "Maya"]]);
-    const p = prepareOutreach(db, cfg, ["att_0", "att_1", "att_2", "att_3", "att_9"].map((id, i) => ({ attendeeId: id, text: msg(["Thomas", "Amara", "Ben", "Elena", "Maya"][i], `Unique line number ${i} about topic ${i * 7}.`) })), at(0));
+    const { db, cfg, hub } = ready({}, [["att_0", "Thomas"], ["att_1", "Amara"], ["att_2", "Ben"], ["att_3", "Elena"], ["att_9", "Nina"]]);
+    const p = prepareOutreach(db, cfg, ["att_0", "att_1", "att_2", "att_3", "att_9"].map((id, i) => ({ attendeeId: id, text: msg(["Thomas", "Amara", "Ben", "Elena", "Nina"][i], `Unique line number ${i} about topic ${i * 7}.`) })), at(0));
     hub.sendErrors = [new HubError("no", 400), new HubError("no", 400), new HubError("no", 400)];
     const r = await approveAndSend(db, hub, cfg, approve(p), at(1));
     expect(r.results.map((x) => x.outcome)).toEqual(["failed", "failed", "failed", "not_attempted", "not_attempted"]);

@@ -180,7 +180,7 @@ describe("sending through the mock hub", () => {
   it("trap: one recipient is rejected mid-batch; it is recorded as failed and the others still go", async () => {
     const { mock, hub, db, cfg } = await ready();
     mock.faults.rejectSendTo.set("att_0", 400);
-    const p = prepareOutreach(db, cfg, [draft(SANDBOX, "Sandy"), draft("att_0", "Thomas"), draft("att_9", "Maya")]);
+    const p = prepareOutreach(db, cfg, [draft(SANDBOX, "Sandy"), draft("att_0", "Thomas"), draft("att_9", "Nina")]);
     const r = await approveAndSend(db, hub, cfg, approve(p));
     expect(r.results.map((x) => x.outcome)).toEqual(["sent", "failed", "sent"]);
     expect(r.status).toBe("partial");
@@ -190,7 +190,7 @@ describe("sending through the mock hub", () => {
   it("trap: the reply to a send is lost; the batch stops, nothing is retried, and the hub's history later tells the truth", async () => {
     const { mock, hub, db, cfg } = await ready();
     mock.faults.dropReplyOnSendTo.add("att_0");
-    const p = prepareOutreach(db, cfg, [draft(SANDBOX, "Sandy"), draft("att_0", "Thomas"), draft("att_9", "Maya")]);
+    const p = prepareOutreach(db, cfg, [draft(SANDBOX, "Sandy"), draft("att_0", "Thomas"), draft("att_9", "Nina")]);
     const r = await approveAndSend(db, hub, cfg, approve(p));
     expect(r.results.map((x) => x.outcome)).toEqual(["sent", "unknown", "not_attempted"]);
     expect(mock.sendAttempts.filter((a) => a.toAttendeeId === "att_0")).toHaveLength(1); // never retried
@@ -207,7 +207,7 @@ describe("sending through the mock hub", () => {
   it("trap: a 503 on a send stops the batch and is not retried", async () => {
     const { mock, hub, db, cfg } = await ready();
     mock.faults.serverErrorOnSendTo.add("att_0");
-    const p = prepareOutreach(db, cfg, [draft("att_0", "Thomas"), draft("att_9", "Maya")]);
+    const p = prepareOutreach(db, cfg, [draft("att_0", "Thomas"), draft("att_9", "Nina")]);
     const r = await approveAndSend(db, hub, cfg, approve(p));
     expect(r.results.map((x) => x.outcome)).toEqual(["unknown", "not_attempted"]);
     expect(mock.sendAttempts).toHaveLength(1);
@@ -241,7 +241,7 @@ describe("sending through the mock hub", () => {
 
   it("paces real sends about one per second", async () => {
     const { mock, hub, db, cfg } = await ready(undefined, { client: { sendIntervalMs: 1000 } });
-    const p = prepareOutreach(db, cfg, [draft(SANDBOX, "Sandy"), draft("att_0", "Thomas"), draft("att_9", "Maya")]);
+    const p = prepareOutreach(db, cfg, [draft(SANDBOX, "Sandy"), draft("att_0", "Thomas"), draft("att_9", "Nina")]);
     await approveAndSend(db, hub, cfg, approve(p));
     const t = mock.sendAttempts.map((a) => a.at);
     expect(t).toHaveLength(3);
